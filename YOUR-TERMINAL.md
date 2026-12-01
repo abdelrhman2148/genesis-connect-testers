@@ -40,12 +40,18 @@ gh repo create genesis-connect-testers --public --template pierridotite/mobile-a
 # then copy briefs/connect-phone.md + personas.json edits from this folder
 ```
 
-## 2. Setup (interactive — Claude + results keypair)
+## 2. Setup — Claude secret (required; do this in your terminal only)
+
+Keys + `ARTIFACT_PASSPHRASE` + `results_public.pem` are already on
+`abdelrhman2148/genesis-connect-testers`. Agents still need a Claude credential:
 
 ```powershell
 cd d:\GitHub\genesis-connect-testers
-.\setup.ps1
-# or: bash ./setup.sh
+gh repo set-default abdelrhman2148/genesis-connect-testers
+claude setup-token
+# then paste the token into THIS prompt only (never into Cursor chat):
+gh secret set CLAUDE_CODE_OAUTH_TOKEN -R abdelrhman2148/genesis-connect-testers
+# or: gh secret set ANTHROPIC_API_KEY -R abdelrhman2148/genesis-connect-testers
 ```
 
 ## 3. Demo once (Tiny Todo, planted bugs)
